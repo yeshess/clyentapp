@@ -5,39 +5,29 @@ export async function findOrCreateOrganization(email) {
     const domain = extractDomainFromEmail(email);
     console.log('Looking for organization with domain:', domain);
     
-    // Fetch existing organizations
-    const response = await fetch(`${API_BASE}/organizations`);
+    // Fetch existing organizations by domain (Vercel/Supabase)
+    const response = await fetch(`${API_BASE}/organizations?domain=${encodeURIComponent(domain)}`);
     if (!response.ok) throw new Error('Failed to fetch organizations');
     
     const organizations = await response.json();
     console.log('Found organizations:', organizations);
     
     // Check if organization exists for this domain
-    let organization = organizations.find(org => 
-      org.settings.allowedDomains.includes(domain)
-    );
+    let organization = Array.isArray(organizations) && organizations.length > 0
+      ? organizations[0]
+      : null;
     
     if (organization) {
       console.log('Found existing organization:', organization.name, organization.id);
       return organization;
     }
     
-    // Create new organization with next available ID
-    const nextId = Math.max(...organizations.map(o => parseInt(o.id)), 0) + 1;
     const orgName = domain.split('.')[0].charAt(0).toUpperCase() + 
                    domain.split('.')[0].slice(1).replace(/[-_]/g, ' ');
     
     organization = {
-      id: nextId.toString(),
       name: orgName,
-      domain,
-      createdAt: new Date().toISOString(),
-      isSetupComplete: false,
-      settings: {
-        allowedDomains: [domain],
-        maxUsers: 50,
-        timezone: 'UTC'
-      }
+      domain
     };
     
     console.log('Creating new organization:', organization);
@@ -67,15 +57,14 @@ export async function findOrCreateUser(email, firstName, lastName, organizationI
   try {
     console.log('Looking for user:', email, 'in org:', organizationId);
     
-    // Check if user exists with this email
-    const response = await fetch(`${API_BASE}/users?email=${email}`);
+    // Check if user exists with this email in this organization
+    const response = await fetch(`${API_BASE}/users?email=${encodeURIComponent(email)}&organizationId=${encodeURIComponent(organizationId)}`);
     if (!response.ok) throw new Error('Failed to fetch users');
     
     const users = await response.json();
     console.log('Found users with email:', users);
     
-    // Find user that belongs to the correct organization
-    const existingUser = users.find(u => u.organizationId === organizationId);
+    const existingUser = Array.isArray(users) && users.length > 0 ? users[0] : null;
     
     if (existingUser) {
       console.log('Found existing user for this organization:', existingUser);
@@ -91,22 +80,15 @@ export async function findOrCreateUser(email, firstName, lastName, organizationI
     
     console.log('Organization users count:', orgUsers.length, 'isFirstUser:', isFirstUser);
     
-    // Get next available user ID
-    const allUsersResponse = await fetch(`${API_BASE}/users`);
-    const allUsers = await allUsersResponse.json();
-    const nextId = Math.max(...allUsers.map(u => parseInt(u.id)), 0) + 1;
-    
     // Create new user
     const newUser = {
-      id: nextId.toString(),
       email,
       firstName,
       lastName,
       organizationId,
       role: isFirstUser ? 'ADMIN' : 'USER',
       jobTitle: '',
-      isActive: true,
-      createdAt: new Date().toISOString()
+      isActive: true
     };
     
     console.log('Creating new user:', newUser);
