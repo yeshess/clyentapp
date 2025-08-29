@@ -1,0 +1,309 @@
+{
+  "organizations": [
+    {
+      "id": "1",
+      "name": "Marketing Cookie",
+      "domain": "marketingcookie.io",
+      "createdAt": "2025-08-27T00:00:00Z",
+      "isSetupComplete": true,
+      "settings": {
+        "allowedDomains": [
+          "marketingcookie.io"
+        ],
+        "maxUsers": 50,
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Akeyless",
+      "domain": "akeyless.io",
+      "createdAt": "2025-08-27T17:21:54.628Z",
+      "isSetupComplete": true,
+      "settings": {
+        "allowedDomains": [
+          "akeyless.io"
+        ],
+        "maxUsers": 50,
+        "timezone": "UTC",
+        "industry": "technology",
+        "companySize": "51-200"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Gmail",
+      "domain": "gmail.com",
+      "createdAt": "2025-08-28T16:01:18.896Z",
+      "isSetupComplete": true,
+      "settings": {
+        "allowedDomains": [
+          "gmail.com"
+        ],
+        "maxUsers": 50,
+        "timezone": "UTC",
+        "industry": "technology",
+        "companySize": "1-10"
+      }
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "email": "jeremy@marketingcookie.io",
+      "firstName": "Jeremy",
+      "lastName": "Hess",
+      "organizationId": "1",
+      "role": "ADMIN",
+      "jobTitle": "Founder",
+      "isActive": true,
+      "createdAt": "2025-08-27T00:00:00Z"
+    },
+    {
+      "id": "2",
+      "email": "dina@marketingcookie.io",
+      "firstName": "Dina",
+      "lastName": "Altura",
+      "organizationId": "1",
+      "role": "USER",
+      "jobTitle": "Marketing Specialist",
+      "isActive": true,
+      "createdAt": "2025-08-27T00:00:00Z"
+    },
+    {
+      "id": "3",
+      "email": "jeremy@akeyless.io",
+      "firstName": "Jeremy",
+      "lastName": "Hess",
+      "organizationId": "2",
+      "role": "ADMIN",
+      "jobTitle": "CEO",
+      "isActive": true,
+      "createdAt": "2025-08-27T17:21:54.643Z"
+    },
+    {
+      "id": "4",
+      "email": "jeremyphess@gmail.com",
+      "firstName": "Jeremy",
+      "lastName": "Hess",
+      "organizationId": "3",
+      "role": "ADMIN",
+      "jobTitle": "",
+      "isActive": true,
+      "createdAt": "2025-08-28T16:01:18.931Z"
+    }
+  ],
+  "clients": [
+    {
+      "id": "1",
+      "organizationId": "1",
+      "name": "TechCorp",
+      "active": true,
+      "email": "contact@techcorp.com",
+      "phone": "123-456-7890",
+      "primaryContact": "James Smith",
+      "address": "123 Tech Street, New York NY",
+      "budget": 1250,
+      "accountOwnerId": "1",
+      "createdAt": "2025-08-27T00:00:00Z"
+    },
+    {
+      "id": "2",
+      "organizationId": "1",
+      "name": "SmartJet",
+      "active": false,
+      "email": "office@smartjet.com",
+      "phone": "555-258-8432",
+      "primaryContact": "Mike Chen",
+      "address": "222 Airport Rd, San Francisco CA",
+      "accountOwnerId": "2",
+      "createdAt": "2025-08-27T00:00:00Z"
+    },
+    {
+      "id": "3",
+      "name": "Something Something",
+      "active": false,
+      "email": "john@somethingsomething.com",
+      "phone": "",
+      "primaryContact": "John Johnson",
+      "address": "123 fake st",
+      "accountOwnerId": "1",
+      "budget": 3000,
+      "organizationId": "1",
+      "createdAt": "2025-08-27T11:16:49.641Z"
+    },
+    {
+      "id": "4",
+      "organizationId": "2",
+      "name": "Enterprise Corp",
+      "active": true,
+      "email": "contact@enterprisecorp.com",
+      "phone": "555-123-4567",
+      "primaryContact": "Sarah Wilson",
+      "address": "456 Business Ave, Austin TX",
+      "budget": 5000,
+      "accountOwnerId": "3",
+      "createdAt": "2025-08-27T17:30:00.000Z"
+    },
+    {
+      "id": "5",
+      "organizationId": "2",
+      "name": "SecureTech Solutions",
+      "active": true,
+      "email": "info@securetech.com",
+      "phone": "555-987-6543",
+      "primaryContact": "Michael Rodriguez",
+      "address": "789 Security Blvd, San Francisco CA",
+      "budget": 7500,
+      "accountOwnerId": "3",
+      "createdAt": "2025-08-27T18:00:00.000Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "organizationId": "1",
+      "clientId": "1",
+      "name": "Website Redesign for TechCorp",
+      "status": "ACTIVE",
+      "progress": 25,
+      "budget": 1250,
+      "due": "2026-03-15",
+      "updatedAt": "2025-08-27T17:21:15.711Z",
+      "ownerId": "2",
+      "desc": "Complete website redesign with modern UI/UX"
+    },
+    {
+      "id": "2",
+      "name": "SEO Project",
+      "clientId": "3",
+      "status": "COMPLETED",
+      "progress": 100,
+      "budget": 1500,
+      "due": "2025-12-31",
+      "ownerId": "2",
+      "desc": "SEO optimization and content strategy",
+      "organizationId": "1",
+      "updatedAt": "2025-08-27T13:18:39.992Z",
+      "createdAt": "2025-08-27T11:20:42.733Z"
+    },
+    {
+      "id": "3",
+      "organizationId": "1",
+      "clientId": "2",
+      "name": "Mobile App Development",
+      "status": "PLANNING",
+      "progress": 5,
+      "budget": 8000,
+      "due": "2026-09-01",
+      "ownerId": "1",
+      "desc": "Cross-platform mobile application",
+      "updatedAt": "2025-08-27T18:00:00.000Z",
+      "createdAt": "2025-08-27T18:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "organizationId": "2",
+      "clientId": "4",
+      "name": "Security Platform Development",
+      "status": "PLANNING",
+      "progress": 10,
+      "budget": 5000,
+      "due": "2026-06-01",
+      "updatedAt": "2025-08-27T17:30:00.000Z",
+      "ownerId": "3",
+      "desc": "Building a comprehensive security platform"
+    },
+    {
+      "id": "5",
+      "organizationId": "2",
+      "clientId": "5",
+      "name": "Identity Management System",
+      "status": "ACTIVE",
+      "progress": 40,
+      "budget": 7500,
+      "due": "2026-04-15",
+      "updatedAt": "2025-08-27T18:00:00.000Z",
+      "ownerId": "3",
+      "desc": "Enterprise identity and access management solution"
+    },
+    {
+      "id": "6",
+      "organizationId": "2",
+      "clientId": "4",
+      "name": "API Security Audit",
+      "status": "REVIEW",
+      "progress": 85,
+      "budget": 2500,
+      "due": "2026-02-28",
+      "updatedAt": "2025-08-27T18:00:00.000Z",
+      "ownerId": "3",
+      "desc": "Comprehensive security audit of existing APIs"
+    }
+  ],
+  "activities": [
+    {
+      "id": "1",
+      "organizationId": "1",
+      "desc": "Development Progress Update",
+      "date": "2025-08-24T05:58:00Z"
+    },
+    {
+      "id": "2",
+      "organizationId": "1",
+      "desc": "SEO Project Completed Successfully",
+      "date": "2025-08-27T13:18:00Z"
+    },
+    {
+      "id": "3",
+      "organizationId": "1",
+      "desc": "New Mobile App Project Started",
+      "date": "2025-08-27T18:00:00Z"
+    },
+    {
+      "id": "4",
+      "organizationId": "2",
+      "desc": "Security Platform Planning Started",
+      "date": "2025-08-27T17:30:00Z"
+    },
+    {
+      "id": "5",
+      "organizationId": "2",
+      "desc": "Identity Management System Milestone Reached",
+      "date": "2025-08-27T18:00:00Z"
+    },
+    {
+      "id": "6",
+      "organizationId": "2",
+      "desc": "API Security Audit Entering Review Phase",
+      "date": "2025-08-27T18:00:00Z"
+    }
+  ],
+  "analytics": [],
+  "communications": [],
+  "documents": [],
+  "team": [
+    {
+      "id": "1",
+      "organizationId": "1",
+      "name": "Jeremy Hess",
+      "role": "Founder",
+      "userId": "1"
+    },
+    {
+      "id": "2",
+      "organizationId": "1",
+      "name": "Dina Altura",
+      "role": "Marketing Specialist",
+      "userId": "2"
+    },
+    {
+      "id": "3",
+      "organizationId": "2",
+      "name": "Jeremy Hess",
+      "role": "CEO",
+      "userId": "3"
+    }
+  ],
+  "notes": []
+}
