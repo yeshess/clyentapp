@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react"; // Added useCallback
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { GoogleOAuthProvider } from "@react-oauth/google";
-import { API_BASE, GOOGLE_CLIENT_ID } from "./config";
+import { API_BASE } from "./config";
 import { OrganizationProvider } from "./contexts/OrganizationContext";
 import { useDataAccess } from "./hooks/useDataAccess";
 import { useOrganization } from "./contexts/OrganizationContext";
@@ -367,12 +366,10 @@ return (
 
 export default function App() {
   return (
-    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-      <OrganizationProvider>
-        <Router>
-          <AppContent />
-        </Router>
-      </OrganizationProvider>
-    </GoogleOAuthProvider>
+    <OrganizationProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </OrganizationProvider>
   );
 }

@@ -1,49 +1,32 @@
 import React, { useState } from "react";
-import { GoogleLogin } from "@react-oauth/google";
 import { useNavigate } from "react-router-dom";
-import { jwtDecode } from "jwt-decode";
 import { useOrganization } from "../contexts/OrganizationContext";
-import { findOrCreateOrganization, findOrCreateUser } from "../utils/auth";
+import { API_BASE } from "../config";
 
 export default function SignIn() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const navigate = useNavigate();
   const { updateSession } = useOrganization();
 
-  async function handleGoogleLogin({ credential }) {
+  async function handleLogin(e) {
+    e.preventDefault();
     setLoading(true);
     setError("");
     
     try {
-      const googleUser = jwtDecode(credential);
-      console.log('Google login for:', googleUser.email);
-
-      // Find or create organization based on email domain
-      const organization = await findOrCreateOrganization(googleUser.email);
-      console.log('Organization resolved:', organization.name, organization.id);
-      
-      // Find or create user in the correct organization
-      const user = await findOrCreateUser(
-        googleUser.email,
-        googleUser.given_name || "",
-        googleUser.family_name || "",
-        organization.id
-      );
-      console.log('User resolved:', user.email, user.id, 'in org:', user.organizationId);
-
-      // Verify user belongs to the organization
-      if (user.organizationId !== organization.id) {
-        console.error('User organization mismatch!', {
-          userOrg: user.organizationId,
-          resolvedOrg: organization.id
-        });
-        setError("Account organization mismatch. Please contact support.");
-        setLoading(false);
-        return;
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Login failed");
       }
-
-      // Save to context and session
+      const { user, organization } = data;
       updateSession(user, organization);
       
       // Redirect based on setup status
@@ -77,16 +60,13 @@ export default function SignIn() {
           </div>
         )}
         
-        <div className="flex justify-center mb-6">
-          <GoogleLogin
-            onSuccess={handleGoogleLogin}
-            onError={() => setError("Google Login Failed. Please try again.")}
-            disabled={loading}
-            size="large"
-            shape="rectangular"
-            text="signin_with"
-          />
-        </div>
+        <form onSubmit={handleLogin} className="flex flex-col gap-3">
+          <input type="email" className="border p-2 rounded" placeholder="Email" required value={email} onChange={e => setEmail(e.target.value)} />
+          <input type="password" className="border p-2 rounded" placeholder="Password" required value={password} onChange={e => setPassword(e.target.value)} />
+          <button type="submit" className="bg-blue-600 text-white rounded py-2 mt-2 font-semibold" disabled={loading}>
+            {loading ? "Signing in..." : "Sign In"}
+          </button>
+        </form>
         
         {loading && (
           <div className="mt-4 text-center">
@@ -97,7 +77,7 @@ export default function SignIn() {
         
         <div className="mt-8 text-xs text-center text-gray-500 space-y-2">
           <p>By signing in, you agree to our Terms of Service and Privacy Policy.</p>
-          <p>Sign in with any Google account to get started.</p>
+          <p>Use your email and password to sign in.</p>
         </div>
       </div>
     </div>
