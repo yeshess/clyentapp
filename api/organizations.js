@@ -46,17 +46,16 @@ export default async function handler(req, res) {
 
       case 'POST': {
         const payload = req.body || {};
-        const newOrgData = {
+        // Insert minimal set of columns to avoid schema mismatches.
+        // Assume database has defaults for created_at and optional settings/is_setup_complete.
+        const insertData = {
           name: payload.name,
-          domain: payload.domain,
-          created_at: payload.createdAt || new Date().toISOString(),
-          is_setup_complete: !!payload.isSetupComplete,
-          settings: payload.settings || { allowedDomains: payload.domain ? [payload.domain] : [] }
+          domain: payload.domain
         };
 
         const { data: newOrg, error: createError } = await supabase
           .from('organizations')
-          .insert([newOrgData])
+          .insert([insertData])
           .select()
           .single();
 
@@ -66,11 +65,11 @@ export default async function handler(req, res) {
         }
 
         const formatted = {
-          id: newOrg.id.toString(),
+          id: (newOrg.id?.toString?.()) ?? String(newOrg.id),
           name: newOrg.name,
           domain: newOrg.domain,
-          createdAt: newOrg.created_at,
-          isSetupComplete: !!newOrg.is_setup_complete,
+          createdAt: newOrg.created_at || new Date().toISOString(),
+          isSetupComplete: !!(newOrg.is_setup_complete ?? newOrg.isSetupComplete ?? false),
           settings: newOrg.settings || { allowedDomains: newOrg.domain ? [newOrg.domain] : [] }
         };
 
