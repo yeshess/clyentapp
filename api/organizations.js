@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import crypto from 'crypto';
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -53,11 +54,27 @@ export default async function handler(req, res) {
           domain: payload.domain
         };
 
-        const { data: newOrg, error: createError } = await supabase
-          .from('organizations')
-          .insert([insertData])
-          .select()
-          .single();
+        let newOrg = null;
+        let createError = null;
+        // First attempt: rely on DB defaults
+        {
+          const { data, error } = await supabase
+            .from('organizations')
+            .insert([insertData])
+            .select()
+            .single();
+          newOrg = data; createError = error;
+        }
+        // If DB requires explicit id, retry with UUID id
+        if (createError && /null value in column "id"/i.test(createError.message || '')) {
+          const withUuid = { id: crypto.randomUUID(), ...insertData };
+          const { data, error } = await supabase
+            .from('organizations')
+            .insert([withUuid])
+            .select()
+            .single();
+          newOrg = data; createError = error;
+        }
 
         if (createError) {
           console.error('Create organization error:', createError);

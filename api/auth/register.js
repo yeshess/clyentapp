@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -40,11 +41,24 @@ export default async function handler(req, res) {
       if (existing) {
         organizationId = existing.id;
       } else {
-        const { data: newOrg, error: orgErr } = await supabase
-          .from('organizations')
-          .insert([{ name: toTitleCase(organizationDomain.split('.')[0]), domain: organizationDomain }])
-          .select()
-          .single();
+        let newOrg = null; let orgErr = null;
+        {
+          const { data, error } = await supabase
+            .from('organizations')
+            .insert([{ name: toTitleCase(organizationDomain.split('.')[0]), domain: organizationDomain }])
+            .select()
+            .single();
+          newOrg = data; orgErr = error;
+        }
+        if (orgErr && /null value in column "id"/i.test(orgErr.message || '')) {
+          const withUuid = { id: crypto.randomUUID(), name: toTitleCase(organizationDomain.split('.')[0]), domain: organizationDomain };
+          const { data, error } = await supabase
+            .from('organizations')
+            .insert([withUuid])
+            .select()
+            .single();
+          newOrg = data; orgErr = error;
+        }
         if (orgErr) {
           console.error('Create organization error:', orgErr);
           return res.status(400).json({ error: orgErr.message });
